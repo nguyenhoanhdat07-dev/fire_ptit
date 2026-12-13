@@ -4,118 +4,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PTIT Fire Mode</title>
+<title>PTIT Chaos Mode</title>
 <style>
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #101522;
+  background: #101321;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
-h1 { color: #ff7043; margin-top: 25px; }
+h1 {
+  color: #ff7043;
+  margin: 22px 0 5px;
+}
+.subtitle { color: #aaa; }
+
 .scene {
   position: relative;
-  width: min(95%, 700px);
-  height: 430px;
+  width: 95%;
+  max-width: 850px;
+  height: 480px;
   margin: 25px auto;
-  background: linear-gradient(#182b48, #52647a);
   overflow: hidden;
   border-radius: 15px;
+  background: linear-gradient(#111a3c, #455b7a);
+  cursor: crosshair;
+}
+#fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(white 1px, transparent 1px);
+  background-size: 55px 55px;
+  opacity: .5;
 }
 .building {
   position: absolute;
   bottom: 55px;
   left: 15%;
   width: 70%;
-  height: 230px;
-  background: #d6d5ce;
-  border: 5px solid #777;
-  box-shadow: inset 0 0 20px #888;
+  height: 235px;
+  background: #d5d3c9;
+  border: 5px solid #858585;
+  z-index: 2;
 }
 .roof {
   position: absolute;
-  top: -30px;
+  top: -28px;
   left: -5%;
   width: 110%;
-  height: 30px;
-  background: #9d2525;
+  height: 28px;
+  background: #a52b36;
 }
 .sign {
-  background: #b52b2b;
+  background: #b52b36;
   padding: 12px;
   font-size: 23px;
   font-weight: bold;
 }
 .windows {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(4,1fr);
+  gap: 13px;
   padding: 20px;
 }
 .window {
-  height: 45px;
-  background: #6ca6bd;
+  height: 43px;
+  background: #69a6c2;
   border: 4px solid #555;
+}
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 43%;
+  width: 14%;
+  height: 65px;
+  background: #694a38;
 }
 .ground {
   position: absolute;
   bottom: 0;
+  width: 100%;
   height: 55px;
-  width: 100%;
-  background: #344c35;
+  background: #304c38;
+  z-index: 3;
 }
-.flames {
+#objects {
   position: absolute;
-  bottom: 48px;
-  width: 100%;
-  display: none;
-  justify-content: center;
-  gap: 12px;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
 }
-.flame {
-  font-size: 48px;
-  animation: flicker .3s infinite alternate;
-}
-.flame:nth-child(even) { animation-delay: .2s; }
-@keyframes flicker {
-  from { transform: scale(.8) rotate(-8deg); }
-  to { transform: scale(1.2) rotate(8deg); }
-}
-.smoke {
+.object {
   position: absolute;
-  bottom: 260px;
-  left: 45%;
-  font-size: 45px;
-  display: none;
-  animation: rise 3s infinite;
+  bottom: 55px;
+  font-size: 32px;
+  animation: bounce 1s infinite alternate ease-in-out;
 }
-@keyframes rise {
-  0% { transform: translateY(20px); opacity: .2; }
-  100% { transform: translateY(-150px); opacity: 0; }
+@keyframes bounce {
+  from { transform: translateY(0) rotate(-15deg); }
+  to { transform: translateY(-28px) rotate(15deg); }
+}
+.controls {
+  max-width: 600px;
+  margin: auto;
+  padding: 10px;
 }
 button {
-  padding: 12px 25px;
-  margin: 8px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 18px;
+  margin: 5px;
   font-weight: bold;
   cursor: pointer;
+  color: white;
+  background: #e65b3d;
 }
-.start { background: #ff7043; color: white; }
-.pause { background: #e5b84c; }
-.reset { background: #52647a; color: white; }
-#status { color: #ffb49b; }
+button:hover { filter: brightness(1.2); }
+.secondary { background: #536b91; }
+.green { background: #278b68; }
+.stats {
+  color: #ffbd9c;
+  margin: 15px;
+}
+.hint {
+  color: #aaa;
+  font-size: 13px;
+  padding: 15px;
+}
 </style>
 </head>
+
 <body>
+<h1>🎮 PTIT CHAOS MODE</h1>
+<p class="subtitle">The ultimate campus arcade simulator</p>
 
-<h1>🔥 PTIT FIRE MODE 🔥</h1>
-<p>Mô phỏng hiệu ứng hoạt hình vui nhộn</p>
+<div class="scene" id="scene">
+  <div class="stars"></div>
+  <canvas id="fx"></canvas>
 
-<div class="scene">
   <div class="building">
     <div class="roof"></div>
     <div class="sign">PTIT</div>
@@ -129,64 +164,164 @@ button {
       <div class="window"></div>
       <div class="window"></div>
     </div>
+    <div class="door"></div>
   </div>
 
-  <div class="flames" id="flames">
-    <span class="flame">🔥</span>
-    <span class="flame">🔥</span>
-    <span class="flame">🔥</span>
-    <span class="flame">🔥</span>
-    <span class="flame">🔥</span>
-  </div>
-
-  <div class="smoke" id="smoke">☁️</div>
+  <div id="objects"></div>
   <div class="ground"></div>
 </div>
 
-<h2 id="status">Trạng thái: Đang nghỉ</h2>
-<p>Thời gian hiệu ứng: <span id="time">0</span>s</p>
+<div class="stats">
+  Hiệu ứng: <span id="count">0</span>
+</div>
 
-<button class="start" onclick="start()">▶ START</button>
-<button class="pause" onclick="pause()">⏸ PAUSE</button>
-<button class="reset" onclick="reset()">↻ RESET</button>
+<div class="controls">
+  <button onclick="fireworks()">🎆 PHÁO HOA</button>
+  <button onclick="confetti()">🎊 CONFETTI</button>
+  <button class="secondary" onclick="addObject()">🪀 THẢ ĐỒ</button>
+  <button class="green" onclick="autoMode()">⚡ AUTO MODE</button>
+  <button class="secondary" onclick="resetAll()">↻ RESET</button>
+</div>
+
+<p class="hint">
+  Click vào bầu trời để tạo hiệu ứng pop!<br>
+  Các hiệu ứng chỉ mang tính giải trí hoạt hình.
+</p>
 
 <script>
-let running = false;
-let seconds = 0;
-let timer;
+const canvas = document.getElementById("fx");
+const ctx = canvas.getContext("2d");
+const scene = document.getElementById("scene");
 
-function start() {
-  if (running) return;
-  running = true;
+let particles = [];
+let count = 0;
+let auto = false;
+let autoTimer = null;
 
-  document.getElementById("flames").style.display = "flex";
-  document.getElementById("smoke").style.display = "block";
-  document.getElementById("status").textContent =
-    "Trạng thái: FIRE MODE 🔥";
+function resize() {
+  const rect = scene.getBoundingClientRect();
+  canvas.width = rect.width * devicePixelRatio;
+  canvas.height = rect.height * devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();
+window.addEventListener("resize", resize);
 
-  timer = setInterval(() => {
-    seconds++;
-    document.getElementById("time").textContent = seconds;
-  }, 1000);
+function burst(x,y,n=55) {
+  for(let i=0;i<n;i++) {
+    const angle = Math.random()*Math.PI*2;
+    const speed = 2+Math.random()*5;
+
+    particles.push({
+      x,y,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed,
+      life: 70+Math.random()*40,
+      size: 3+Math.random()*5,
+      color: `hsl(${Math.random()*360},100%,65%)`
+    });
+  }
+  count++;
+  document.getElementById("count").textContent=count;
 }
 
-function pause() {
-  running = false;
-  clearInterval(timer);
-  document.getElementById("status").textContent =
-    "Trạng thái: PAUSED ⏸";
-  document.getElementById("flames").style.display = "none";
-  document.getElementById("smoke").style.display = "none";
+function fireworks() {
+  const w=scene.clientWidth;
+  const h=scene.clientHeight;
+  burst(80+Math.random()*(w-160),50+Math.random()*130,75);
 }
 
-function reset() {
-  pause();
-  seconds = 0;
-  document.getElementById("time").textContent = 0;
-  document.getElementById("status").textContent =
-    "Trạng thái: Đang nghỉ";
+function confetti() {
+  const w=scene.clientWidth;
+  for(let i=0;i<90;i++) {
+    particles.push({
+      x:Math.random()*w,
+      y:-10-Math.random()*100,
+      vx:(Math.random()-.5)*3,
+      vy:2+Math.random()*4,
+      life:130,
+      size:4+Math.random()*6,
+      color:`hsl(${Math.random()*360},100%,65%)`
+    });
+  }
+  count++;
+  document.getElementById("count").textContent=count;
 }
+
+function addObject() {
+  const emojis=["⚽","🎈","🪀","⭐","🎾","🧸"];
+  const el=document.createElement("div");
+  el.className="object";
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=(5+Math.random()*85)+"%";
+  el.style.animationDuration=(.4+Math.random())+"s";
+  document.getElementById("objects").appendChild(el);
+
+  setTimeout(()=>el.remove(),6000);
+  count++;
+  document.getElementById("count").textContent=count;
+}
+
+scene.addEventListener("click",e=>{
+  const rect=scene.getBoundingClientRect();
+  const x=e.clientX-rect.left;
+  const y=e.clientY-rect.top;
+
+  if(y<rect.height*.48) burst(x,y,35);
+});
+
+function autoMode() {
+  auto=!auto;
+  const btn=document.querySelector(".green");
+
+  if(auto) {
+    btn.textContent="⏸ STOP AUTO";
+    autoTimer=setInterval(()=>{
+      const choice=Math.floor(Math.random()*3);
+      if(choice===0) fireworks();
+      if(choice===1) confetti();
+      if(choice===2) addObject();
+    },1000);
+  } else {
+    clearInterval(autoTimer);
+    btn.textContent="⚡ AUTO MODE";
+  }
+}
+
+function resetAll() {
+  auto=false;
+  clearInterval(autoTimer);
+  document.querySelector(".green").textContent="⚡ AUTO MODE";
+  particles=[];
+  document.getElementById("objects").innerHTML="";
+  count=0;
+  document.getElementById("count").textContent=0;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+function animate() {
+  const w=scene.clientWidth;
+  const h=scene.clientHeight;
+
+  ctx.clearRect(0,0,w,h);
+
+  particles=particles.filter(p=>p.life>0);
+
+  for(const p of particles) {
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=0.035;
+    p.life--;
+
+    ctx.globalAlpha=Math.min(1,p.life/35);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(p.x,p.y,p.size,p.size);
+  }
+
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animate);
+}
+animate();
 </script>
-
 </body>
 </html>
