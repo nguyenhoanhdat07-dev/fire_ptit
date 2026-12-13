@@ -3,327 +3,335 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PTIT Chaos Mode</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTIT Destruction - Cartoon Chaos</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #101321;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10111e;color:white;
+ font-family:Arial,sans-serif;text-align:center;
 }
-h1 {
-  color: #ff7043;
-  margin: 22px 0 5px;
+h1{color:#ff7043;margin:20px 0 5px}
+p{color:#aaa}
+#scene{
+ position:relative;width:95%;max-width:900px;
+ height:490px;margin:20px auto;
+ overflow:hidden;border-radius:15px;
+ background:linear-gradient(#182a50,#8a9eb5);
+ cursor:crosshair;isolation:isolate;
 }
-.subtitle { color: #aaa; }
-
-.scene {
-  position: relative;
-  width: 95%;
-  max-width: 850px;
-  height: 480px;
-  margin: 25px auto;
-  overflow: hidden;
-  border-radius: 15px;
-  background: linear-gradient(#111a3c, #455b7a);
-  cursor: crosshair;
+.stars{
+ position:absolute;inset:0;
+ background-image:radial-gradient(white 1px,transparent 1px);
+ background-size:45px 45px;opacity:.5;
 }
-#fx {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+.building{
+ position:absolute;z-index:2;
+ bottom:65px;left:15%;width:70%;height:245px;
+ background:#d7d2c7;border:5px solid #777;
 }
-.stars {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(white 1px, transparent 1px);
-  background-size: 55px 55px;
-  opacity: .5;
+.roof{
+ position:absolute;top:-25px;left:-4%;
+ width:108%;height:25px;background:#9e3030;
 }
-.building {
-  position: absolute;
-  bottom: 55px;
-  left: 15%;
-  width: 70%;
-  height: 235px;
-  background: #d5d3c9;
-  border: 5px solid #858585;
-  z-index: 2;
+.sign{
+ background:#b52b36;padding:13px;
+ font-size:25px;font-weight:bold;
 }
-.roof {
-  position: absolute;
-  top: -28px;
-  left: -5%;
-  width: 110%;
-  height: 28px;
-  background: #a52b36;
+.windows{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;padding:20px;
 }
-.sign {
-  background: #b52b36;
-  padding: 12px;
-  font-size: 23px;
-  font-weight: bold;
+.window{
+ height:43px;background:#6daac7;
+ border:4px solid #555;
 }
-.windows {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 13px;
-  padding: 20px;
+.door{
+ position:absolute;bottom:0;left:43%;
+ width:14%;height:65px;background:#75513c;
 }
-.window {
-  height: 43px;
-  background: #69a6c2;
-  border: 4px solid #555;
+.ground{
+ position:absolute;bottom:0;width:100%;height:65px;
+ background:#344b36;z-index:3;
 }
-.door {
-  position: absolute;
-  bottom: 0;
-  left: 43%;
-  width: 14%;
-  height: 65px;
-  background: #694a38;
+#effects{
+ position:absolute;inset:0;z-index:4;
+ pointer-events:none;
 }
-.ground {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 55px;
-  background: #304c38;
-  z-index: 3;
+#fx{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:5;pointer-events:none;
 }
-#objects {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
+.building.shake{
+ animation:shake .35s;
 }
-.object {
-  position: absolute;
-  bottom: 55px;
-  font-size: 32px;
-  animation: bounce 1s infinite alternate ease-in-out;
+@keyframes shake{
+ 0%,100%{transform:translateX(0) rotate(0)}
+ 25%{transform:translateX(-5px) rotate(-1deg)}
+ 50%{transform:translateX(5px) rotate(1deg)}
+ 75%{transform:translateX(-3px)}
 }
-@keyframes bounce {
-  from { transform: translateY(0) rotate(-15deg); }
-  to { transform: translateY(-28px) rotate(15deg); }
+.splat{
+ position:absolute;font-size:40px;
+ animation:pop .3s ease-out;
 }
-.controls {
-  max-width: 600px;
-  margin: auto;
-  padding: 10px;
+@keyframes pop{
+ from{transform:scale(0)}
+ to{transform:scale(1)}
 }
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 13px 18px;
-  margin: 5px;
-  font-weight: bold;
-  cursor: pointer;
-  color: white;
-  background: #e65b3d;
+.boom{
+ position:absolute;font-size:30px;font-weight:1000;
+ color:#fff;
+ text-shadow:3px 3px #f40,-2px -2px #fa0;
+ animation:boom .8s forwards;
 }
-button:hover { filter: brightness(1.2); }
-.secondary { background: #536b91; }
-.green { background: #278b68; }
-.stats {
-  color: #ffbd9c;
-  margin: 15px;
+@keyframes boom{
+ 0%{transform:scale(.1) rotate(-20deg);opacity:0}
+ 30%{transform:scale(1.5) rotate(10deg);opacity:1}
+ 100%{transform:scale(1.1) translateY(-50px);opacity:0}
 }
-.hint {
-  color: #aaa;
-  font-size: 13px;
-  padding: 15px;
+.rock{
+ position:absolute;font-size:30px;
+ animation:bounce .8s infinite alternate;
 }
+@keyframes bounce{
+ to{transform:translateY(-30px) rotate(30deg)}
+}
+.controls{
+ max-width:700px;margin:auto;padding:10px;
+ display:flex;flex-wrap:wrap;justify-content:center;
+ gap:8px;
+}
+button{
+ border:0;border-radius:10px;padding:14px 17px;
+ font-size:15px;font-weight:bold;
+ cursor:pointer;color:white;background:#e85d43;
+}
+button:active{transform:scale(.94)}
+.egg{background:#d9a63e}
+.rockbtn{background:#65758a}
+.paint{background:#9b59b6}
+.fire{background:#d94b30}
+.boombtn{background:#303c65}
+.reset{background:#287d65}
+.stats{color:#ffb18e;font-weight:bold}
 </style>
 </head>
-
 <body>
-<h1>🎮 PTIT CHAOS MODE</h1>
-<p class="subtitle">The ultimate campus arcade simulator</p>
 
-<div class="scene" id="scene">
-  <div class="stars"></div>
-  <canvas id="fx"></canvas>
+<h1>💥 PTIT DESTRUCTION 💥</h1>
+<p>Cartoon Chaos Sandbox</p>
 
-  <div class="building">
-    <div class="roof"></div>
-    <div class="sign">PTIT</div>
-    <div class="windows">
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-      <div class="window"></div>
-    </div>
-    <div class="door"></div>
+<div id="scene">
+ <div class="stars"></div>
+
+ <div class="building" id="building">
+  <div class="roof"></div>
+  <div class="sign">PTIT</div>
+  <div class="windows">
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
+   <div class="window"></div>
   </div>
+  <div class="door"></div>
+ </div>
 
-  <div id="objects"></div>
-  <div class="ground"></div>
+ <div id="effects"></div>
+ <canvas id="fx"></canvas>
+ <div class="ground"></div>
 </div>
 
 <div class="stats">
-  Hiệu ứng: <span id="count">0</span>
+ CHAOS POINTS: <span id="score">0</span>
 </div>
 
 <div class="controls">
-  <button onclick="fireworks()">🎆 PHÁO HOA</button>
-  <button onclick="confetti()">🎊 CONFETTI</button>
-  <button class="secondary" onclick="addObject()">🪀 THẢ ĐỒ</button>
-  <button class="green" onclick="autoMode()">⚡ AUTO MODE</button>
-  <button class="secondary" onclick="resetAll()">↻ RESET</button>
+ <button class="egg" onclick="egg()">🥚 EGG SPLAT</button>
+ <button class="rockbtn" onclick="rock()">🪨 ROCK</button>
+ <button class="paint" onclick="paint()">🎨 PAINT</button>
+ <button class="fire" onclick="fire()">🔥 FIRE FX</button>
+ <button class="boombtn" onclick="boom()">💥 BOOM!</button>
+ <button onclick="shake()">🏫 SHAKE</button>
+ <button class="reset" onclick="resetGame()">↻ RESET</button>
 </div>
 
-<p class="hint">
-  Click vào bầu trời để tạo hiệu ứng pop!<br>
-  Các hiệu ứng chỉ mang tính giải trí hoạt hình.
-</p>
+<p>Chọn hiệu ứng hoặc click vào sân khấu để tạo hiệu ứng pop!</p>
 
 <script>
-const canvas = document.getElementById("fx");
-const ctx = canvas.getContext("2d");
-const scene = document.getElementById("scene");
+const scene=document.getElementById("scene");
+const effects=document.getElementById("effects");
+const building=document.getElementById("building");
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
 
-let particles = [];
-let count = 0;
-let auto = false;
-let autoTimer = null;
+let score=0;
+let particles=[];
+let fireTimer=null;
 
-function resize() {
-  const rect = scene.getBoundingClientRect();
-  canvas.width = rect.width * devicePixelRatio;
-  canvas.height = rect.height * devicePixelRatio;
-  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+function resize(){
+ const r=scene.getBoundingClientRect();
+ canvas.width=r.width*devicePixelRatio;
+ canvas.height=r.height*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
 }
 resize();
-window.addEventListener("resize", resize);
+window.addEventListener("resize",resize);
 
-function burst(x,y,n=55) {
-  for(let i=0;i<n;i++) {
-    const angle = Math.random()*Math.PI*2;
-    const speed = 2+Math.random()*5;
-
-    particles.push({
-      x,y,
-      vx: Math.cos(angle)*speed,
-      vy: Math.sin(angle)*speed,
-      life: 70+Math.random()*40,
-      size: 3+Math.random()*5,
-      color: `hsl(${Math.random()*360},100%,65%)`
-    });
-  }
-  count++;
-  document.getElementById("count").textContent=count;
+function addScore(n=1){
+ score+=n;
+ document.getElementById("score").textContent=score;
 }
 
-function fireworks() {
-  const w=scene.clientWidth;
-  const h=scene.clientHeight;
-  burst(80+Math.random()*(w-160),50+Math.random()*130,75);
+function position(){
+ return {
+  x:Math.random()*(scene.clientWidth-80)+20,
+  y:Math.random()*180+30
+ };
 }
 
-function confetti() {
-  const w=scene.clientWidth;
-  for(let i=0;i<90;i++) {
-    particles.push({
-      x:Math.random()*w,
-      y:-10-Math.random()*100,
-      vx:(Math.random()-.5)*3,
-      vy:2+Math.random()*4,
-      life:130,
-      size:4+Math.random()*6,
-      color:`hsl(${Math.random()*360},100%,65%)`
-    });
-  }
-  count++;
-  document.getElementById("count").textContent=count;
+function textEffect(text){
+ const p=position();
+ const el=document.createElement("div");
+ el.className="boom";
+ el.textContent=text;
+ el.style.left=p.x+"px";
+ el.style.top=p.y+"px";
+ effects.appendChild(el);
+ setTimeout(()=>el.remove(),900);
+ addScore(10);
 }
 
-function addObject() {
-  const emojis=["⚽","🎈","🪀","⭐","🎾","🧸"];
+function egg(){
+ const p=position();
+ const el=document.createElement("div");
+ el.className="splat";
+ el.textContent="🥚";
+ el.style.left=p.x+"px";
+ el.style.top=p.y+"px";
+ effects.appendChild(el);
+
+ setTimeout(()=>{
+  el.textContent="🟡";
+  el.style.fontSize="45px";
+ },250);
+ setTimeout(()=>el.remove(),3000);
+ addScore(5);
+}
+
+function rock(){
+ const el=document.createElement("div");
+ el.className="rock";
+ el.textContent="🪨";
+ el.style.left=Math.random()*80+10+"%";
+ el.style.bottom="65px";
+ effects.appendChild(el);
+ setTimeout(()=>el.remove(),4000);
+ addScore(5);
+}
+
+function paint(){
+ const colors=["#ff4d6d","#45d6f5","#ffe45e",
+ "#9b5de5","#50e3a4"];
+ const p=position();
+ const el=document.createElement("div");
+ el.className="splat";
+ el.textContent="●";
+ el.style.color=colors[Math.floor(Math.random()*colors.length)];
+ el.style.fontSize="55px";
+ el.style.left=p.x+"px";
+ el.style.top=p.y+"px";
+ effects.appendChild(el);
+ setTimeout(()=>el.remove(),4000);
+ addScore(5);
+}
+
+function burst(x,y){
+ for(let i=0;i<35;i++){
+  const a=Math.random()*Math.PI*2;
+  const s=1+Math.random()*4;
+  particles.push({
+   x,y,
+   vx:Math.cos(a)*s,
+   vy:Math.sin(a)*s,
+   life:45,
+   color:`hsl(${Math.random()*360},100%,65%)`,
+   size:3+Math.random()*5
+  });
+ }
+}
+
+function boom(){
+ const p=position();
+ textEffect("💥 BOOM!");
+ burst(p.x,p.y);
+}
+
+function shake(){
+ building.classList.remove("shake");
+ void building.offsetWidth;
+ building.classList.add("shake");
+ setTimeout(()=>building.classList.remove("shake"),400);
+ addScore(10);
+}
+
+function fire(){
+ if(fireTimer){
+  clearInterval(fireTimer);
+  fireTimer=null;
+  return;
+ }
+ const emojis=["🔥","✨","🔥","⭐"];
+ fireTimer=setInterval(()=>{
+  const p=position();
   const el=document.createElement("div");
-  el.className="object";
+  el.className="splat";
   el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-  el.style.left=(5+Math.random()*85)+"%";
-  el.style.animationDuration=(.4+Math.random())+"s";
-  document.getElementById("objects").appendChild(el);
+  el.style.left=p.x+"px";
+  el.style.top=p.y+"px";
+  effects.appendChild(el);
+  setTimeout(()=>el.remove(),1500);
+ },250);
+ addScore(10);
+}
 
-  setTimeout(()=>el.remove(),6000);
-  count++;
-  document.getElementById("count").textContent=count;
+function resetGame(){
+ clearInterval(fireTimer);
+ fireTimer=null;
+ effects.innerHTML="";
+ particles=[];
+ score=0;
+ document.getElementById("score").textContent=0;
 }
 
 scene.addEventListener("click",e=>{
-  const rect=scene.getBoundingClientRect();
-  const x=e.clientX-rect.left;
-  const y=e.clientY-rect.top;
-
-  if(y<rect.height*.48) burst(x,y,35);
+ const r=scene.getBoundingClientRect();
+ const x=e.clientX-r.left;
+ const y=e.clientY-r.top;
+ burst(x,y);
 });
 
-function autoMode() {
-  auto=!auto;
-  const btn=document.querySelector(".green");
+function animate(){
+ ctx.clearRect(0,0,scene.clientWidth,scene.clientHeight);
+ particles=particles.filter(p=>p.life>0);
 
-  if(auto) {
-    btn.textContent="⏸ STOP AUTO";
-    autoTimer=setInterval(()=>{
-      const choice=Math.floor(Math.random()*3);
-      if(choice===0) fireworks();
-      if(choice===1) confetti();
-      if(choice===2) addObject();
-    },1000);
-  } else {
-    clearInterval(autoTimer);
-    btn.textContent="⚡ AUTO MODE";
-  }
+ for(const p of particles){
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.08;
+  p.life--;
+  ctx.globalAlpha=p.life/45;
+  ctx.fillStyle=p.color;
+  ctx.fillRect(p.x,p.y,p.size,p.size);
+ }
+ ctx.globalAlpha=1;
+ requestAnimationFrame(animate);
 }
-
-function resetAll() {
-  auto=false;
-  clearInterval(autoTimer);
-  document.querySelector(".green").textContent="⚡ AUTO MODE";
-  particles=[];
-  document.getElementById("objects").innerHTML="";
-  count=0;
-  document.getElementById("count").textContent=0;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-}
-
-function animate() {
-  const w=scene.clientWidth;
-  const h=scene.clientHeight;
-
-  ctx.clearRect(0,0,w,h);
-
-  particles=particles.filter(p=>p.life>0);
-
-  for(const p of particles) {
-    p.x+=p.vx;
-    p.y+=p.vy;
-    p.vy+=0.035;
-    p.life--;
-
-    ctx.globalAlpha=Math.min(1,p.life/35);
-    ctx.fillStyle=p.color;
-    ctx.fillRect(p.x,p.y,p.size,p.size);
-  }
-
-  ctx.globalAlpha=1;
-  requestAnimationFrame(animate);
-}
-  
 animate();
 </script>
 </body>
 </html>
-<!-- PTIT CHAOS MODE V2 -->
