@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTIT Fire Mode</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101522;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: #ff7043; margin-top: 25px; }
+.scene {
+  position: relative;
+  width: min(95%, 700px);
+  height: 430px;
+  margin: 25px auto;
+  background: linear-gradient(#182b48, #52647a);
+  overflow: hidden;
+  border-radius: 15px;
+}
+.building {
+  position: absolute;
+  bottom: 55px;
+  left: 15%;
+  width: 70%;
+  height: 230px;
+  background: #d6d5ce;
+  border: 5px solid #777;
+  box-shadow: inset 0 0 20px #888;
+}
+.roof {
+  position: absolute;
+  top: -30px;
+  left: -5%;
+  width: 110%;
+  height: 30px;
+  background: #9d2525;
+}
+.sign {
+  background: #b52b2b;
+  padding: 12px;
+  font-size: 23px;
+  font-weight: bold;
+}
+.windows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+.window {
+  height: 45px;
+  background: #6ca6bd;
+  border: 4px solid #555;
+}
+.ground {
+  position: absolute;
+  bottom: 0;
+  height: 55px;
+  width: 100%;
+  background: #344c35;
+}
+.flames {
+  position: absolute;
+  bottom: 48px;
+  width: 100%;
+  display: none;
+  justify-content: center;
+  gap: 12px;
+}
+.flame {
+  font-size: 48px;
+  animation: flicker .3s infinite alternate;
+}
+.flame:nth-child(even) { animation-delay: .2s; }
+@keyframes flicker {
+  from { transform: scale(.8) rotate(-8deg); }
+  to { transform: scale(1.2) rotate(8deg); }
+}
+.smoke {
+  position: absolute;
+  bottom: 260px;
+  left: 45%;
+  font-size: 45px;
+  display: none;
+  animation: rise 3s infinite;
+}
+@keyframes rise {
+  0% { transform: translateY(20px); opacity: .2; }
+  100% { transform: translateY(-150px); opacity: 0; }
+}
+button {
+  padding: 12px 25px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.start { background: #ff7043; color: white; }
+.pause { background: #e5b84c; }
+.reset { background: #52647a; color: white; }
+#status { color: #ffb49b; }
+</style>
+</head>
+<body>
+
+<h1>🔥 PTIT FIRE MODE 🔥</h1>
+<p>Mô phỏng hiệu ứng hoạt hình vui nhộn</p>
+
+<div class="scene">
+  <div class="building">
+    <div class="roof"></div>
+    <div class="sign">PTIT</div>
+    <div class="windows">
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+      <div class="window"></div>
+    </div>
+  </div>
+
+  <div class="flames" id="flames">
+    <span class="flame">🔥</span>
+    <span class="flame">🔥</span>
+    <span class="flame">🔥</span>
+    <span class="flame">🔥</span>
+    <span class="flame">🔥</span>
+  </div>
+
+  <div class="smoke" id="smoke">☁️</div>
+  <div class="ground"></div>
+</div>
+
+<h2 id="status">Trạng thái: Đang nghỉ</h2>
+<p>Thời gian hiệu ứng: <span id="time">0</span>s</p>
+
+<button class="start" onclick="start()">▶ START</button>
+<button class="pause" onclick="pause()">⏸ PAUSE</button>
+<button class="reset" onclick="reset()">↻ RESET</button>
+
+<script>
+let running = false;
+let seconds = 0;
+let timer;
+
+function start() {
+  if (running) return;
+  running = true;
+
+  document.getElementById("flames").style.display = "flex";
+  document.getElementById("smoke").style.display = "block";
+  document.getElementById("status").textContent =
+    "Trạng thái: FIRE MODE 🔥";
+
+  timer = setInterval(() => {
+    seconds++;
+    document.getElementById("time").textContent = seconds;
+  }, 1000);
+}
+
+function pause() {
+  running = false;
+  clearInterval(timer);
+  document.getElementById("status").textContent =
+    "Trạng thái: PAUSED ⏸";
+  document.getElementById("flames").style.display = "none";
+  document.getElementById("smoke").style.display = "none";
+}
+
+function reset() {
+  pause();
+  seconds = 0;
+  document.getElementById("time").textContent = 0;
+  document.getElementById("status").textContent =
+    "Trạng thái: Đang nghỉ";
+}
+</script>
+
+</body>
+</html>
